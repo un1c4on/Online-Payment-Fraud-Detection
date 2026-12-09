@@ -1,0 +1,21 @@
+<section id="missingness">
+<p class="eyebrow">MISSINGNESS ANALYSIS</p>
+<h2>Columns go missing together, and missing values predict fraud</h2>
+<div class="row" style="align-items:flex-start">
+<div class="col" style="width:1010px; gap:12px">
+<img class="fig" src="/_blob/1be4310f628e76ce5c03c9c7cf72aca2" alt="missingno dendrogram of the training columns that have missing values" style="width:1010px; height:500px">
+<p class="small">missingno dendrogram: columns joined low in the tree are missing in the same rows (D-gap block, browser block id_30–34, addr1/addr2).</p>
+</div>
+<div class="col" style="flex:1; gap:20px">
+<div class="card tint">
+<p class="big" style="font-size:72px">12.0%</p>
+<p>fraud when the address is missing, against 4.5% when it is present</p>
+</div>
+<div class="card tint">
+<p class="big" style="font-size:72px">11.5%</p>
+<p>fraud when the operating system (id_30) is missing, against 4.3%</p>
+</div>
+</div>
+</div>
+<aside>This is mandatory plot 1; the missingno matrix and heatmap are in the report too. Missingness here is not random (MNAR): fraudsters often leave fields empty. So filling a value is not enough; we also add a 0/1 “was missing” flag for each imputed column, so the model keeps this signal.</aside>
+</section>

@@ -1,0 +1,20 @@
+<section id="confusion" style="gap:32px">
+<p class="eyebrow">ERROR ANALYSIS</p>
+<h2>Same share of fraud caught, very different false alarms</h2>
+<img class="fig" src="/_blob/a486e90888fedd89d7a961463034bd02" alt="Normalized confusion matrices at the default threshold for Perceptron, LightGBM and TabNet" style="width:1664px; height:360px">
+<div class="row">
+<div class="card">
+<h3>Perceptron</h3>
+<p>Catches 60% of fraud, but flags <b>11.2%</b> of normal payments: about 1,000 false alarms per 10,000.</p>
+</div>
+<div class="card cool">
+<h3>LightGBM</h3>
+<p>Catches 55% of fraud with only <b>1.6%</b> false alarms: about 7 times fewer than the Perceptron.</p>
+</div>
+<div class="card">
+<h3>TabNet</h3>
+<p>Catches 56% of fraud with 3.1% false alarms.</p>
+</div>
+</div>
+<aside>This is mandatory plot 6. Each row is normalised by the true class, so the bottom-right cell is recall on fraud. At the default threshold the three models catch a similar share of fraud; the difference is in how many good customers they disturb. The threshold can be moved, which the business slide shows.</aside>
+</section>

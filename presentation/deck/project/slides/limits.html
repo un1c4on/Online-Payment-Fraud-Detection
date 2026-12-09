@@ -1,0 +1,25 @@
+<section id="limits">
+<p class="eyebrow">LIMITATIONS AND NEXT STEPS</p>
+<h2>What we would improve with more time</h2>
+<div class="row" style="align-items:stretch">
+<div class="card">
+<h3>Limitations</h3>
+<ul style="font-size:26px; line-height:1.4">
+<li>Most columns are masked, so business meaning is partly guessed</li>
+<li>The masking test assumes values are missing at random; real gaps are not</li>
+<li>TabNet was tuned on a single validation slice, so its test score dropped</li>
+<li>Drift: the fraud rate changes over time</li>
+</ul>
+</div>
+<div class="card cool">
+<h3>Next steps</h3>
+<ul style="font-size:26px; line-height:1.4">
+<li>Add the 339 V columns and user-level features (card + address history)</li>
+<li>Retrain on a rolling window to follow drift</li>
+<li>Choose the threshold from the real cost of a missed fraud and a false alarm</li>
+<li>Try TVAE or a longer CTGAN run for better synthetic fraud</li>
+</ul>
+</div>
+</div>
+<aside>Be honest about the limits; examiners like that. The most important next step for a real bank would be cost-based threshold selection and regular retraining because of drift.</aside>
+</section>

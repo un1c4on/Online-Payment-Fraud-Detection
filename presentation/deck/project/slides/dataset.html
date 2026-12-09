@@ -1,0 +1,29 @@
+<section id="dataset">
+<p class="eyebrow">THE DATA</p>
+<h2>IEEE-CIS Fraud Detection: real payments from Vesta Corporation</h2>
+<div class="row">
+<div class="col" style="width:520px">
+<div class="card cool">
+<h3>train_transaction.csv</h3>
+<p><b>590,540</b> payments × <b>394</b> columns</p>
+</div>
+<div class="card cool">
+<h3>train_identity.csv</h3>
+<p><b>144,233</b> rows × <b>41</b> columns: device and network data, joined on TransactionID</p>
+</div>
+<p class="small">About 6 months of data. Most column names are masked for privacy.</p>
+</div>
+<table style="flex:1; font-size:24px">
+<tr><th style="width:30%">Group</th><th>What it holds</th></tr>
+<tr><td>TransactionDT, Amt</td><td>Time in seconds from a reference point; amount in USD</td></tr>
+<tr><td>ProductCD, card1–6</td><td>Product code; card type, bank and masked card codes</td></tr>
+<tr><td>addr, emaildomain</td><td>Billing region and country; purchaser and recipient e-mail domain</td></tr>
+<tr><td>C1–C14</td><td>Counts, e.g. how many addresses are linked to the card</td></tr>
+<tr><td>D1–D15</td><td>Time gaps in days, e.g. days since the previous payment</td></tr>
+<tr><td>M1–M9</td><td>Match checks, e.g. does the name on the card match the address</td></tr>
+<tr><td>V1–V339</td><td>Features engineered by Vesta, meaning undisclosed</td></tr>
+<tr><td>id_01–38, Device</td><td>Browser, operating system, screen, proxy, device model</td></tr>
+</table>
+</div>
+<aside>The dataset comes from a Kaggle competition organised by IEEE-CIS with data from Vesta, a payment-security company. Two files join on TransactionID. Stress that most columns are anonymised, so we interpret them by their group (counts, time gaps, match checks) rather than by an exact meaning.</aside>
+</section>

@@ -1,0 +1,41 @@
+/home/un1c4on/Dersler/Data/.venv/lib/python3.14/site-packages/sklearn/impute/_iterative.py:867: ConvergenceWarning: [IterativeImputer] Early stopping criterion not reached.
+  warnings.warn(
+34 kategorik, 28 sayısal sütun. Eksiği olan sayısal: ['D1', 'D2', 'D3', 'D4', 'D10', 'D15', 'id_02', 'id_03', 'id_04', 'id_05', 'id_06', 'id_09', 'id_10', 'id_11']
+Kategorik sütunlarda kalan eksik değer: 0
+
+Maskelenen hücre sayısı: 34003 (gerçek değerleri biliniyor)
+  simple bitti: 0.2 sn
+  knn    bitti: 154.1 sn
+  mice   bitti: 145.1 sn
+
+Sütun bazında NRMSE (küçük = iyi, 1 ≈ ortalamayı yazmak kadar):
+yontem  simple    knn   mice
+sutun                       
+D1       1.042  0.980  0.471
+D10      1.019  0.773  0.731
+D15      1.072  0.813  0.642
+D2       1.161  0.693  0.378
+D3       1.083  0.793  0.779
+D4       1.091  0.956  0.723
+id_02    1.047  1.003  0.985
+id_03    1.007  0.912  0.882
+id_04    1.003  0.984  0.876
+id_05    1.053  1.014  0.945
+id_06    1.078  0.966  0.906
+id_09    1.003  0.956  0.901
+id_10    1.009  1.004  0.978
+id_11    1.027  1.137  1.013
+
+Ortalama NRMSE: {'simple': 1.05, 'knn': 0.927, 'mice': 0.801}
+Süre (sn): {'knn': 154.1, 'mice': 145.1, 'simple': 0.2}
+
+Standart sapma (D15, maskelenen hücreler): gerçek 129.0 | simple 0.0 | knn 72.3 | mice 110.4
+  simple/train: doldurulan 219899 hücreden aralık dışı kalan: 0
+  simple/test: doldurulan 48240 hücreden aralık dışı kalan: 0
+Kaydedildi: train_mvi_simple.parquet (40000, 79), test_mvi_simple.parquet (10000, 79)
+  knn/train: doldurulan 219899 hücreden aralık dışı kalan: 0
+  knn/test: doldurulan 48240 hücreden aralık dışı kalan: 0
+Kaydedildi: train_mvi_knn.parquet (40000, 79), test_mvi_knn.parquet (10000, 79)
+  mice/train: doldurulan 219899 hücreden aralık dışı kalan: 0
+  mice/test: doldurulan 48240 hücreden aralık dışı kalan: 0
+Kaydedildi: train_mvi_mice.parquet (40000, 79), test_mvi_mice.parquet (10000, 79)

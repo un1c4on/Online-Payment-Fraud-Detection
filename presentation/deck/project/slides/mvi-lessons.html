@@ -1,0 +1,19 @@
+<section id="mvi-lessons">
+<p class="eyebrow">IMPUTATION: WHAT WE LEARNED</p>
+<h2>A low error is not enough: check the values and the model</h2>
+<div class="col" style="gap:12px">
+<img class="fig" src="/_blob/20f3d1b7753229707f1b16788809c070" alt="Histograms of true versus imputed D15 values for median, KNN and MICE imputation" style="width:1664px; height:300px">
+<p class="small">D15 spread of imputed values: true 129 days · median 0 · KNN 72 · MICE 110. The median collapses every gap to one value.</p>
+</div>
+<div class="row" style="align-items:stretch">
+<div class="card tint">
+<h3>MICE invented negative days</h3>
+<p>53% of its D2 guesses were below zero. We bounded every column to its training range: zero invalid values left, and the error fell from 0.86 to 0.80.</p>
+</div>
+<div class="card cool">
+<h3>The model barely notices</h3>
+<p>LightGBM test PR-AUC: median 0.727 · KNN 0.725 · MICE 0.724. Trees split on thresholds, and the missing flags already carry the gap signal.</p>
+</div>
+</div>
+<aside>Two lessons for the examiners. First, an average error metric hid thousands of impossible values; a simple range check found them. Second, the best reconstruction is not necessarily the best for the model: for a tree model all three imputers give almost the same result. We kept MICE as the main version because it is the most faithful to the data.</aside>
+</section>

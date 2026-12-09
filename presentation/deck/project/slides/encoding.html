@@ -1,0 +1,22 @@
+<section id="encoding">
+<p class="eyebrow">ENCODING AND SCALING</p>
+<h2>Each model gets the input it needs, fitted on the training set only</h2>
+<table style="font-size:26px">
+<tr><th style="width:26%">Column type</th><th style="width:25%">Perceptron</th><th style="width:25%">GBDT</th><th>TabNet</th></tr>
+<tr><td>14 categoricals with over 50 values (card1: 4,922)</td><td>Frequency count</td><td>Frequency count</td><td>Frequency count</td></tr>
+<tr><td>20 categoricals with up to 49 values</td><td>One-hot</td><td>Native category splits</td><td>Learned embeddings</td></tr>
+<tr><td>19 skewed counts and gaps (C, D)</td><td>log1p + StandardScaler</td><td>None needed</td><td>log1p + StandardScaler</td></tr>
+<tr><td>Other numeric and 14 missing flags</td><td>StandardScaler</td><td>None needed</td><td>StandardScaler</td></tr>
+</table>
+<div class="row">
+<div class="card cool">
+<h3>Why frequency encoding?</h3>
+<p>Each value becomes its count in train (unseen in test → 0). One-hot on card1 would create 4,922 columns; a count is compact, and a rare card or device is more suspicious.</p>
+</div>
+<div class="card cool">
+<h3>No leakage</h3>
+<p>Counts, scalers and encoders are learned from train, inside the cross-validation pipeline, and only applied to validation and test.</p>
+</div>
+</div>
+<aside>Trees split on thresholds, so they do not care about scale; a linear model and a neural network do. Frequency counts are computed on the training data only; a category never seen in training gets a count of zero, which itself means “new and unusual”.</aside>
+</section>

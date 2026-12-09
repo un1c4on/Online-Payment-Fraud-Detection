@@ -1,0 +1,18 @@
+# Projenin tekrarlanabilir olması için sürümler sabitlendi (yerel ve Colab aynı sürümleri kullanır).
+# pandas 2.x: sdv kütüphanesi henüz pandas 3'ü desteklemiyor.
+# torch burada sabitlenmedi: GPU sürücüsüne uygun sürüm ortama göre değişir (Colab'da hazır gelir).
+pandas==2.3.3
+numpy==2.5.5
+pyarrow==26.0.1
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+sdv==2.2.0
+matplotlib==3.11.2
+seaborn==0.13.2
+missingno==0.5.2
+kaggle==2.2.5
+lightgbm==4.7.0
+xgboost==3.4.1
+catboost==1.2.10
+optuna==5.1.0
+pytorch-tabnet==4.1.0

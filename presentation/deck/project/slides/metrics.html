@@ -1,0 +1,21 @@
+<section id="metrics" class="dark">
+<p class="eyebrow">CHOOSING THE METRIC</p>
+<h2>A model that never finds fraud scores 90.6% accuracy</h2>
+<div class="row" style="align-items:stretch">
+<div class="card" style="flex:0 0 520px">
+<p class="big">90.6%</p>
+<p>accuracy of “always predict normal” on our test set, while it catches <b>0</b> frauds</p>
+</div>
+<div class="col" style="flex:1">
+<div class="card">
+<h3>PR-AUC (main metric)</h3>
+<p>Precision against recall at every threshold. Random guessing scores the fraud rate, 0.093.</p>
+</div>
+<div class="card">
+<h3>ROC-AUC, Macro-F1 and Weighted-F1</h3>
+<p>ROC-AUC ranks fraud above normal; Macro-F1 weighs both classes equally, Weighted-F1 by class size.</p>
+</div>
+</div>
+</div>
+<aside>This is why accuracy is misleading on imbalanced data. PR-AUC focuses on the rare class: of the payments we flag, how many are fraud, and how many of the frauds do we flag. Its random baseline equals the fraud rate, so 0.093 here, not 0.5. ROC-AUC can look high even for weak models because the normal class is so large.</aside>
+</section>

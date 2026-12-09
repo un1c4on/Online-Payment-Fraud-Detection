@@ -1,0 +1,29 @@
+Train: 2989 fraud / 37011 normal → 15516 sentetik fraud üretilecek (hedef 1:2)
+42 sayısal, 20 kategorik, 14 gösterge sütunu
+
+SMOTENC: 15516 sentetik fraud, 5.7 sn
+
+CTGAN: kayıtlı model yüklendi (data/processed/ctgan_model.pkl)
+  0%|          | 0/15516 [00:00<?, ?it/s]Sampling conditions:   0%|          | 0/15516 [00:00<?, ?it/s]Sampling conditions:  25%|██▍       | 3863/15516 [00:00<00:02, 4571.17it/s]Sampling conditions:  99%|█████████▉| 15389/15516 [00:03<00:00, 4866.97it/s]Sampling conditions: 100%|██████████| 15516/15516 [00:03<00:00, 4378.26it/s]
+CTGAN: tam veri 40000 satır (fraud oranı %24.42, gerçek %7.47), koşullu 15516 fraud
+
+Benzerlik özeti (küçük = gerçeğe daha yakın):
+            KS  Wasserstein    TVD
+yontem                            
+CTGAN    0.299        0.212  0.143
+SMOTENC  0.058        0.034  0.023
+
+KS'si en kötü 5 sütun:
+  SMOTENC: D3 0.14, D4 0.13, id_05 0.11, D2 0.11, id_06 0.10
+  CTGAN: C14 0.64, id_30_freq 0.64, R_emaildomain_freq 0.58, D1 0.55, C12 0.54
+
+Ortalama korelasyon farkı: {'SMOTENC': np.float64(0.01), 'CTGAN': np.float64(0.103)}
+
+Fayda deneyleri (test: 10000 gerçek satır, fraud %9.35; PR-AUC rastgele = 0.093):
+              deney  egitim_satir  fraud_orani  PR-AUC  ROC-AUC  Macro-F1 (0.5)
+      TRTR (gerçek)         40000        0.075  0.7081   0.9269          0.8055
+TSTR (sadece CTGAN)         40000        0.244  0.3760   0.7498          0.6584
+   Gerçek + SMOTENC         55516        0.333  0.7114   0.9278          0.8128
+     Gerçek + CTGAN         55516        0.333  0.7061   0.9296          0.8108
+
+Kaydedildi: train_aug_smotenc, train_aug_ctgan, train_ctgan_full (.parquet), ctgan_model.pkl

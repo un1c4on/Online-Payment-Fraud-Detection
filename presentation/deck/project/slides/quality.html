@@ -1,0 +1,23 @@
+<section id="quality" data-transition="fade">
+<p class="eyebrow">DATA QUALITY</p>
+<h2>Four checks, and why we did not delete the outliers</h2>
+<div class="row" style="align-items:stretch">
+<div class="card in" style="--i:0">
+<p class="pill blue">Duplicates</p>
+<p>0 repeated TransactionIDs. 27 rows share identical features, and none of them has conflicting labels, so all were kept.</p>
+</div>
+<div class="card in" style="--i:1">
+<p class="pill blue">Validity</p>
+<p>No zero or negative amounts or counts. One value of <b>−83 days</b> in D4 and D15 is impossible, so it was set to missing.</p>
+</div>
+<div class="card in" style="--i:2">
+<p class="pill blue">Zero variance</p>
+<p>C5 and C9 hold a single value in every row. They carry no information and were dropped.</p>
+</div>
+</div>
+<div class="card tint in" style="--i:3; flex-direction:row; align-items:center; gap:48px">
+<p class="big" style="width:300px">44%</p>
+<p style="font-size:28px">of the IQR outliers in C1 are fraud, six times the 7.47% base rate (C7: 44%, C12: 35%). Here, outliers <b>are the signal</b>, so we kept them and used a log transform on TransactionAmt instead (skewness 4.40 → −0.05).</p>
+</div>
+<aside>Mention the methods from the course: duplicate checks, validity rules, zero-variance predictors, and the 1.5 × IQR fence. The key insight is that in fraud detection extreme values are often exactly what we are looking for: deleting them would delete fraud. 17 columns even have an IQR of zero, where the IQR rule is meaningless.</aside>
+</section>

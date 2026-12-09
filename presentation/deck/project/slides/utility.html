@@ -1,0 +1,22 @@
+<section id="utility">
+<p class="eyebrow">SYNTHETIC DATA: UTILITY</p>
+<h2>Synthetic data cannot replace real data</h2>
+<p style="font-size:26px">Same model (HistGradientBoosting), same real test set. <b>PR-AUC</b>, higher is better; random = 0.093.</p>
+<div class="bars">
+<div class="bar-row"><p class="bar-label">TRTR: train real</p><div class="bar-track"><div class="bar blue" style="width:70.8%"></div><p class="bar-val">0.708</p></div></div>
+<div class="bar-row"><p class="bar-label">TSTR: train CTGAN only</p><div class="bar-track"><div class="bar red" style="width:37.6%"></div><p class="bar-val">0.376</p></div></div>
+<div class="bar-row"><p class="bar-label">Real + SMOTENC</p><div class="bar-track"><div class="bar" style="width:71.1%"></div><p class="bar-val">0.711</p></div></div>
+<div class="bar-row"><p class="bar-label">Real + CTGAN</p><div class="bar-track"><div class="bar" style="width:70.6%"></div><p class="bar-val">0.706</p></div></div>
+</div>
+<div class="row">
+<div class="card tint">
+<h3>TSTR halves the score</h3>
+<p>A model trained only on CTGAN data keeps about half of the real model’s PR-AUC: it learned some fraud patterns, not all.</p>
+</div>
+<div class="card cool">
+<h3>Augmentation is neutral here</h3>
+<p>Adding synthetic fraud to the real data changes PR-AUC by less than 0.01 for a strong model.</p>
+</div>
+</div>
+<aside>TRTR means train on real, test on real: the reference. TSTR means train on synthetic, test on real: the standard test of whether synthetic data can stand in for real data. CTGAN also did not keep the class balance: its full synthetic table had 24% fraud instead of 7.5%.</aside>
+</section>

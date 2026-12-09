@@ -1,0 +1,15 @@
+<section id="importance">
+<p class="eyebrow">WHAT THE MODELS LOOK AT</p>
+<h2>Both models rely on count columns, but TabNet chooses very few</h2>
+<div class="row" style="align-items:flex-start; gap:24px">
+<div class="col" style="width:900px; gap:12px">
+<img class="fig" src="/_blob/49c00ed6ca4610ab84b6d9df53226aaf" alt="Top 15 features by LightGBM gain importance and by TabNet aggregated attention mask importance" style="width:900px; height:390px">
+<p style="font-size:24px">LightGBM spreads importance over the C counts (C1 first); TabNet puts 37% on one feature, the browser frequency. Shared in both top 15: C1, C2, C4, C11, id_31_freq.</p>
+</div>
+<div class="col" style="flex:1; gap:12px">
+<img class="fig" src="/_blob/d1d960d04e304cb364c0bfe9a2de9faf" alt="TabNet attention masks for three decision steps, 25 fraud and 25 normal test transactions" style="width:740px; height:450px">
+<p style="font-size:24px"><b>97.9%</b> of mask weights are exactly zero: each step reads only one or two features per payment.</p>
+</div>
+</div>
+<aside>This is mandatory plot 4. Gain importance is how much each feature reduced the loss across all trees. TabNet’s masks come from sparsemax, which sets most weights to exactly zero, so the model is interpretable per transaction: for each payment we can see which feature each decision step used. In business terms, the C counts (how many cards, addresses or e-mails are linked) and rare browsers or devices are the strongest fraud signals.</aside>
+</section>

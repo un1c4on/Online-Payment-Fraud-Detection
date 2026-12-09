@@ -1,0 +1,29 @@
+lightgbm : 40 deneme, 7.3 dk | en iyi CV PR-AUC 0.7188 | ilk deneme 0.6899
+           parametreler: {'n_estimators': 747, 'learning_rate': 0.0173, 'num_leaves': 71, 'min_child_samples': 57, 'subsample': 0.8712, 'colsample_bytree': 0.4281, 'reg_lambda': 0.0011}
+xgboost  : 40 deneme, 30.5 dk | en iyi CV PR-AUC 0.7132 | ilk deneme 0.6601
+           parametreler: {'n_estimators': 674, 'learning_rate': 0.0143, 'max_depth': 10, 'min_child_weight': 1.6081, 'subsample': 0.7481, 'colsample_bytree': 0.3993, 'reg_lambda': 1.7656}
+catboost : 25 deneme, 17.2 dk | en iyi CV PR-AUC 0.7029 | ilk deneme 0.6869
+           parametreler: {'iterations': 769, 'learning_rate': 0.0411, 'depth': 6, 'l2_leaf_reg': 2.4999}
+
+Model karşılaştırması (test: 10000 gerçek satır, PR-AUC rastgele = 0.093):
+ CV PR-AUC    deney  PR-AUC  ROC-AUC  Macro-F1  Weighted-F1  Fraud-F1
+    0.7188 lightgbm  0.7241   0.9320    0.8066       0.9387    0.6441
+    0.7132  xgboost  0.7233   0.9324    0.8037       0.9384    0.6380
+    0.7029 catboost  0.7073   0.9349    0.8045       0.9376    0.6409
+→ CV'ye göre en iyi model: lightgbm
+En önemli 10 özellik: {'C1': 76867.9, 'C13': 36847.0, 'C14': 32009.3, 'C11': 23676.2, 'C2': 20382.9, 'TransactionAmt': 16309.4, 'card1_freq': 12937.2, 'card2_freq': 12845.6, 'id_02': 12340.6, 'R_emaildomain_freq': 11481.4}
+
+MVI karşılaştırması (lightgbm):
+ CV PR-AUC       deney  PR-AUC  ROC-AUC  Macro-F1  Weighted-F1  Fraud-F1
+    0.7227 MVI: simple  0.7271   0.9337    0.8138       0.9409    0.6575
+    0.7177    MVI: knn  0.7245   0.9315    0.8128       0.9407    0.6554
+    0.7188   MVI: mice  0.7241   0.9320    0.8066       0.9387    0.6441
+
+Dengesizlik deneyleri (lightgbm):
+    deney  PR-AUC  ROC-AUC  Macro-F1  Weighted-F1  Fraud-F1
+   gercek  0.7241   0.9320    0.8066       0.9387    0.6441
+agirlikli  0.7255   0.9344    0.8174       0.9359    0.6716
+  smotenc  0.7206   0.9319    0.8177       0.9408    0.6663
+    ctgan  0.7235   0.9316    0.8080       0.9391    0.6467
+
+Kaydedildi: results_gbdt.csv, best_params_gbdt.json, optuna_*.csv, feature_importance, tahminler

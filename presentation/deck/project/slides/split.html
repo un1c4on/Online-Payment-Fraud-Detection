@@ -1,0 +1,22 @@
+<section id="split">
+<p class="eyebrow">TRAIN AND TEST SPLIT</p>
+<h2>We split by time, because the model will score future payments</h2>
+<div class="col" style="gap:16px">
+<div style="display:flex; height:96px; border-radius:12px; overflow:hidden">
+<div style="width:80%; background:#2B6CB0; display:flex; align-items:center; padding-left:32px"><p style="color:#F4F1EA; font-size:30px; font-weight:600">Train: 40,000 payments, days 1–131</p></div>
+<div style="width:20%; background:#D1495B; display:flex; align-items:center; padding-left:24px"><p style="color:#F4F1EA; font-size:30px; font-weight:600">Test: 10,000, days 131–183</p></div>
+</div>
+<p class="small">Time order of TransactionDT. No payment and no time period appears in both sets.</p>
+</div>
+<div class="row">
+<div class="card">
+<h3>Why not a random split?</h3>
+<p>A random split lets the model learn from payments that happen after the ones it is tested on. That leaks the future and makes scores look better than they will be in production.</p>
+</div>
+<div class="card tint">
+<h3>Temporal drift</h3>
+<p>The fraud rate rises from <b>7.47%</b> in train to <b>9.35%</b> in test. Patterns change over time, so the test set is a realistic, harder check.</p>
+</div>
+</div>
+<aside>Explain that the bank will always train on the past and predict the future, so the evaluation has to copy that. The fraud rate drifts upward in the later period, which is why later we also used time-ordered cross-validation.</aside>
+</section>

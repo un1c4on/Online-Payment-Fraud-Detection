@@ -1,0 +1,37 @@
+/home/un1c4on/Dersler/Data/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+/home/un1c4on/Dersler/Data/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+/home/un1c4on/Dersler/Data/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+/home/un1c4on/Dersler/Data/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+/home/un1c4on/Dersler/Data/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+/home/un1c4on/Dersler/Data/.venv/lib/python3.14/site-packages/pytorch_tabnet/callbacks.py:172: UserWarning: Best weights from best epoch are automatically used!
+  warnings.warn(wrn_msg)
+Eğitim 32000 / validasyon 8000 / test 10000 satır, cihaz: GPU
+
+Early stopping occurred at epoch 52 with best_epoch = 37 and best_val_pr_auc = 0.74015
+  {'n_d': 8, 'n_a': 8, 'n_steps': 3} → val PR-AUC 0.7401 (157 sn)
+
+Early stopping occurred at epoch 24 with best_epoch = 9 and best_val_pr_auc = 0.58713
+  {'n_d': 8, 'n_a': 8, 'n_steps': 5} → val PR-AUC 0.5871 (94 sn)
+
+Early stopping occurred at epoch 72 with best_epoch = 57 and best_val_pr_auc = 0.7695
+  {'n_d': 16, 'n_a': 16, 'n_steps': 3} → val PR-AUC 0.7695 (204 sn)
+
+Early stopping occurred at epoch 43 with best_epoch = 28 and best_val_pr_auc = 0.69581
+  {'n_d': 16, 'n_a': 16, 'n_steps': 5} → val PR-AUC 0.6958 (162 sn)
+
+Early stopping occurred at epoch 42 with best_epoch = 27 and best_val_pr_auc = 0.74477
+  {'n_d': 32, 'n_a': 32, 'n_steps': 3} → val PR-AUC 0.7448 (120 sn)
+
+Early stopping occurred at epoch 81 with best_epoch = 66 and best_val_pr_auc = 0.75018
+  {'n_d': 32, 'n_a': 32, 'n_steps': 5} → val PR-AUC 0.7502 (241 sn)
+
+En iyi TabNet: {'n_d': 16, 'n_a': 16, 'n_steps': 3} val PR-AUC 0.7695
+
+TabNet test sonucu (PR-AUC rastgele = 0.093): {'model': 'tabnet', 'PR-AUC': 0.6099, 'ROC-AUC': 0.8854, 'Macro-F1': 0.7837, 'Weighted-F1': 0.929, 'Fraud-F1': 0.6049}
+TabNet en önemli 10 özellik: {'id_31_freq': 0.366, 'M4': 0.175, 'D15': 0.138, 'C11': 0.053, 'C1': 0.051, 'P_emaildomain_freq': 0.047, 'id_29': 0.045, 'C2': 0.023, 'DeviceInfo_freq': 0.019, 'C4': 0.016}
+Successfully saved model at data/processed/tabnet_model.zip

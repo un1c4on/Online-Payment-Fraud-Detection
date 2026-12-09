@@ -1,0 +1,17 @@
+<section id="pipeline">
+<p class="eyebrow">THE PIPELINE</p>
+<h2>Eight steps, each fitted on training data only</h2>
+<div class="row" style="gap:16px; align-items:stretch">
+<div class="step in" style="--i:0"><p class="num">1</p><h3>Sample</h3><p>Join files, keep identity rows, stratified 50k</p></div>
+<div class="step in" style="--i:1"><p class="num">2</p><h3>Split</h3><p>By time: first 80% train, last 20% test</p></div>
+<div class="step in" style="--i:2"><p class="num">3</p><h3>EDA and quality</h3><p>Duplicates, validity, outliers, missingness</p></div>
+<div class="step in" style="--i:3"><p class="num">4</p><h3>Impute</h3><p>Median vs KNN vs MICE, plus missing flags</p></div>
+</div>
+<div class="row" style="gap:16px; align-items:stretch">
+<div class="step in" style="--i:4"><p class="num">5</p><h3>Encode</h3><p>Frequency, one-hot or native categories; log and scaling</p></div>
+<div class="step in" style="--i:5"><p class="num">6</p><h3>Synthesize</h3><p>SMOTENC and CTGAN, train set only</p></div>
+<div class="step in" style="--i:6"><p class="num">7</p><h3>Model</h3><p>Perceptron, LightGBM, XGBoost, CatBoost, TabNet</p></div>
+<div class="step in" style="--i:7"><p class="num">8</p><h3>Evaluate</h3><p>PR-AUC, ROC-AUC, F1 on one untouched test set</p></div>
+</div>
+<aside>Walk through the eight steps quickly. The key rule throughout is no data leakage: every imputer, encoder, scaler and synthetic generator learns only from the training set, and the test set is touched once, at the very end.</aside>
+</section>

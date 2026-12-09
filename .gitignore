@@ -1,0 +1,25 @@
+# Python ortamı ve önbellekler
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Veri: Kaggle yarışma kuralları yeniden dağıtımı yasaklar, ayrıca dosyalar çok büyük
+data/
+
+# Kod çalışınca yeniden üretilen çıktılar
+catboost_info/
+reports/predictions/
+
+# Ders materyalleri (projenin parçası değil)
+*.pdf
+*.docx
+
+# Sunum araçları
+presentation/node_modules/
+presentation/package.json
+presentation/package-lock.json
+
+# Gizli bilgiler
+kaggle.json
+.env

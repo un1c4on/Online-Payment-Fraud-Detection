@@ -1,0 +1,27 @@
+<section id="mvi-methods" data-transition="fade">
+<p class="eyebrow">IMPUTATION STRATEGY</p>
+<h2>We hid 10% of known values and asked each method to guess them</h2>
+<div class="row" style="align-items:stretch">
+<div class="card in" style="--i:0">
+<p class="pill" style="background:#6B7689">Median (baseline)</p>
+<p>Every gap gets the column median. Ignores the rest of the row.</p>
+</div>
+<div class="card in" style="--i:1">
+<p class="pill blue">KNN imputer, k = 5</p>
+<p>Average of the 5 most similar rows. Columns standardised first, so no column dominates the distance.</p>
+</div>
+<div class="card in" style="--i:2">
+<p class="pill red">MICE (IterativeImputer)</p>
+<p>Each column is predicted from all others by regression, round after round, until stable.</p>
+</div>
+</div>
+<div class="col" style="gap:16px">
+<p style="font-size:26px"><b>Error on 34,003 hidden cells</b> (NRMSE: 1.0 = no better than writing the mean; lower is better)</p>
+<div class="bars">
+<div class="bar-row"><p class="bar-label">Median</p><div class="bar-track"><div class="bar" style="width:66%"></div><p class="bar-val">1.05</p></div></div>
+<div class="bar-row"><p class="bar-label">KNN</p><div class="bar-track"><div class="bar blue" style="width:58%"></div><p class="bar-val">0.93</p></div></div>
+<div class="bar-row"><p class="bar-label">MICE, best</p><div class="bar-track"><div class="bar red" style="width:50%"></div><p class="bar-val">0.80 (D2 alone: 0.38)</p></div></div>
+</div>
+</div>
+<aside>Since we never know the true value of a real gap, we created artificial gaps in cells we do know, filled them, and measured the error. MICE wins because the D columns are strongly related to each other: knowing D1 tells you a lot about D2. Some id columns are unrelated to everything else, so no method beats the median there.</aside>
+</section>

@@ -1,0 +1,42 @@
+20 kategorik (one-hot), 19 çarpık (log1p + ölçek), 37 diğer sayısal (ölçek)
+log1p uygulananlar: ['C1', 'C2', 'C3', 'C4', 'C6', 'C7', 'C8', 'C10', 'C11', 'C12', 'C13', 'C14', 'D1', 'D2', 'D3', 'D4', 'D10', 'D15', 'card1_freq']
+
+GridSearchCV sonuçları (CV PR-AUC, ortalama ± std):
+param_model__penalty  param_model__alpha  param_model__eta0  mean_test_score  std_test_score
+                  l2              0.0000               0.10           0.5593          0.0877
+                  l1              0.0000               0.10           0.5312          0.0936
+                None              0.0000               0.01           0.5289          0.0587
+                None              0.0001               0.01           0.5289          0.0587
+                None              0.0010               0.01           0.5289          0.0587
+                  l2              0.0001               0.01           0.5098          0.0694
+                  l1              0.0000               0.01           0.4946          0.1331
+                None              0.0000               0.10           0.4875          0.1148
+                None              0.0001               1.00           0.4875          0.1148
+                None              0.0001               0.10           0.4875          0.1148
+                None              0.0000               1.00           0.4875          0.1148
+                None              0.0010               1.00           0.4875          0.1148
+                None              0.0010               0.10           0.4875          0.1148
+                  l1              0.0000               1.00           0.4863          0.0764
+                  l1              0.0010               0.01           0.4709          0.1568
+                  l1              0.0001               1.00           0.4531          0.1968
+                  l1              0.0001               0.10           0.4531          0.1968
+                  l1              0.0010               0.10           0.4494          0.1385
+                  l2              0.0000               0.01           0.4423          0.1167
+                  l1              0.0001               0.01           0.4160          0.0910
+                  l1              0.0010               1.00           0.3877          0.1617
+                  l2              0.0010               0.01           0.3788          0.1407
+                  l2              0.0001               0.10           0.3767          0.1392
+                  l2              0.0000               1.00           0.3667          0.1279
+                  l2              0.0001               1.00           0.3375          0.1497
+                  l2              0.0010               0.10           0.3375          0.1497
+                  l2              0.0010               1.00           0.2623          0.1210
+En iyi parametreler: {'alpha': 1e-05, 'eta0': 0.1, 'penalty': 'l2'}
+eta0'ya göre en iyi CV PR-AUC: {0.01: 0.5289, 0.1: 0.5593, 1.0: 0.4875}
+Öğrenme eğrisi (validasyon PR-AUC): epoch 1 = 0.639, en iyi = 0.685 (epoch 44), son = 0.605
+
+Perceptron test sonuçları (10000 gerçek satır, PR-AUC rastgele = 0.093):
+         egitim  satir  fraud_orani  PR-AUC  ROC-AUC  Macro-F1  Weighted-F1  Fraud-F1
+         gercek  40000        0.075  0.4857   0.8343    0.6838       0.8764    0.4470
+gercek_balanced  40000        0.075  0.4989   0.8549    0.6507       0.8403    0.4176
+        smotenc  55516        0.333  0.5169   0.8193    0.7483       0.9195    0.5377
+          ctgan  55516        0.333  0.2784   0.7632    0.6592       0.8817    0.3856

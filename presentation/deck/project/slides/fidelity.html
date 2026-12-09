@@ -1,0 +1,20 @@
+<section id="fidelity">
+<p class="eyebrow">SYNTHETIC DATA: FIDELITY</p>
+<h2>SMOTENC copies the real fraud closely; CTGAN drifts</h2>
+<div class="row" style="align-items:flex-start">
+<div class="col" style="width:1060px; gap:12px">
+<img class="fig" src="/_blob/72b75f3fd7823b05141b49ba2686d752" alt="KDE plots of six features comparing real fraud, SMOTENC fraud and CTGAN fraud, with KS values in each panel title" style="width:1060px; height:530px">
+<p class="small">Real fraud (black) vs SMOTENC (blue) vs CTGAN (orange); KS value per feature in each title.</p>
+</div>
+<div class="col" style="flex:1; gap:20px">
+<table style="font-size:26px">
+<tr><th style="width:44%">Lower is better</th><th>SMOTENC</th><th>CTGAN</th></tr>
+<tr><td>KS</td><td>0.058</td><td>0.299</td></tr>
+<tr><td>Wasserstein</td><td>0.034</td><td>0.212</td></tr>
+<tr><td>Category TVD</td><td>0.023</td><td>0.143</td></tr>
+</table>
+<p style="font-size:26px">CTGAN turns the smooth amount curve into two sharp peaks: <b>mode collapse</b>, a known GAN weakness.</p>
+</div>
+</div>
+<aside>This is mandatory plot 2. KS is the largest vertical gap between the two cumulative distributions; Wasserstein is how much probability mass must move to turn one distribution into the other, measured on standardised values; TVD compares category shares. SMOTENC wins on every metric because it interpolates between real frauds, but that also means it never creates anything new.</aside>
+</section>

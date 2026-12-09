@@ -1,0 +1,26 @@
+<section id="models" data-transition="fade">
+<p class="eyebrow">MODELS AND TUNING</p>
+<h2>Three model families, all tuned with time-ordered validation</h2>
+<div class="row" style="align-items:stretch">
+<div class="card in" style="--i:0">
+<p class="pill" style="background:#6B7689">Baseline: Perceptron</p>
+<p>One linear boundary: score = w·x + b.</p>
+<p>GridSearchCV over penalty, alpha and <b>learning rate eta0</b>, 4-fold TimeSeriesSplit.</p>
+<p>Best: L2, alpha 1e-5, <b>eta0 0.1</b> (0.01 learns too slowly, 1.0 overshoots).</p>
+</div>
+<div class="card in" style="--i:1">
+<p class="pill blue">GBDT: LightGBM, XGBoost, CatBoost</p>
+<p>Hundreds of small trees; each new tree corrects the errors of the previous ones.</p>
+<p><b>Optuna</b> (TPE search): 40, 40 and 25 trials over depth, leaves, learning rate, sampling and regularisation.</p>
+<p>Model chosen by CV score, never by test score.</p>
+</div>
+<div class="card in" style="--i:2">
+<p class="pill red">Deep tabular: TabNet</p>
+<p>A network that picks a few features at each decision step with a sparse attention mask.</p>
+<p>Grid over <b>Nd = Na</b> ∈ {8, 16, 32} and <b>steps</b> ∈ {3, 5}, early stopping on validation PR-AUC.</p>
+<p>Best: Nd = Na = 16, 3 steps.</p>
+</div>
+</div>
+<p class="small">Cross-validation trains on earlier folds and validates on later ones (TimeSeriesSplit), mirroring the real test. With a random 5-fold CV the Perceptron looked far better in CV (0.61) than on test (0.39).</p>
+<aside>Explain each family in one sentence. Optuna does not try every combination like grid search: it learns from earlier trials which regions of the search space are promising. Using time-ordered folds closed the gap between validation and test scores, which shows that the earlier random CV was too optimistic.</aside>
+</section>

@@ -1,0 +1,30 @@
+<section id="imbalance">
+<p class="eyebrow">HANDLING IMBALANCE</p>
+<h2>Rebalancing helps the weak model, not the strong one</h2>
+<p style="font-size:26px">Test PR-AUC for four ways to train each model</p>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1; gap:16px">
+<h3>Perceptron</h3>
+<div class="bars">
+<div class="bar-row"><p class="bar-label" style="width:200px">Real only</p><div class="bar-track"><div class="bar" style="width:48.6%"></div><p class="bar-val">0.486</p></div></div>
+<div class="bar-row"><p class="bar-label" style="width:200px">Class weights</p><div class="bar-track"><div class="bar" style="width:49.9%"></div><p class="bar-val">0.499</p></div></div>
+<div class="bar-row"><p class="bar-label" style="width:200px">+ SMOTENC</p><div class="bar-track"><div class="bar blue" style="width:51.7%"></div><p class="bar-val">0.517</p></div></div>
+<div class="bar-row"><p class="bar-label" style="width:200px">+ CTGAN</p><div class="bar-track"><div class="bar red" style="width:27.8%"></div><p class="bar-val">0.278</p></div></div>
+</div>
+</div>
+<div class="col" style="flex:1; gap:16px">
+<h3>LightGBM</h3>
+<div class="bars">
+<div class="bar-row"><p class="bar-label" style="width:200px">Real only</p><div class="bar-track"><div class="bar" style="width:72.4%"></div><p class="bar-val">0.724</p></div></div>
+<div class="bar-row"><p class="bar-label" style="width:200px">Class weights</p><div class="bar-track"><div class="bar blue" style="width:72.6%"></div><p class="bar-val">0.726</p></div></div>
+<div class="bar-row"><p class="bar-label" style="width:200px">+ SMOTENC</p><div class="bar-track"><div class="bar" style="width:72.1%"></div><p class="bar-val">0.721</p></div></div>
+<div class="bar-row"><p class="bar-label" style="width:200px">+ CTGAN</p><div class="bar-track"><div class="bar" style="width:72.4%"></div><p class="bar-val">0.724</p></div></div>
+</div>
+</div>
+</div>
+<div class="card cool" style="flex-direction:row; gap:40px; align-items:center">
+<p class="big blue" style="font-size:64px; width:340px">+0.03</p>
+<p>For LightGBM, class weights leave PR-AUC flat but raise fraud F1 from 0.644 to 0.672: the ranking is the same, more frauds pass the 0.5 threshold.</p>
+</div>
+<aside>The trade-off asked for in the brief. SMOTENC lifts the Perceptron, which struggles with a 1:12 imbalance, while CTGAN’s distorted samples hurt it. Gradient boosting ranks transactions equally well with or without rebalancing; rebalancing only moves its decision threshold. So for a strong model, choosing the threshold is the simpler and safer tool.</aside>
+</section>

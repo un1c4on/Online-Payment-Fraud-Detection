@@ -1,0 +1,18 @@
+<section id="correlation">
+<p class="eyebrow">SYNTHETIC DATA: STRUCTURE</p>
+<h2>CTGAN loses the links between the count columns</h2>
+<div class="row" style="align-items:flex-start">
+<img class="fig" src="/_blob/baff67ec8f239d7e490b54a1abc2d3f9" alt="Two heatmaps of the absolute difference between real and synthetic correlation matrices, SMOTENC on the left and CTGAN on the right" style="width:1180px; height:560px">
+<div class="col" style="flex:1; gap:20px">
+<div class="card cool">
+<p class="big blue" style="font-size:72px">0.010</p>
+<p>mean correlation gap, SMOTENC</p>
+</div>
+<div class="card tint">
+<p class="big" style="font-size:72px">0.103</p>
+<p>mean gap, CTGAN; up to 0.7 in the C1–C14 block</p>
+</div>
+</div>
+</div>
+<aside>This is mandatory plot 3: the absolute difference between the correlation matrix of real fraud and of synthetic fraud. White means the relationship is preserved. In real data the C count columns rise together; CTGAN generates each of them reasonably on its own but breaks their joint behaviour.</aside>
+</section>

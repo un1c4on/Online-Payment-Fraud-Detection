@@ -1,0 +1,18 @@
+<section id="synth-methods" data-transition="fade">
+<p class="eyebrow">SYNTHETIC DATA</p>
+<h2>Two ways to create more fraud examples</h2>
+<div class="row" style="align-items:stretch">
+<div class="card cool in" style="--i:0">
+<p class="pill blue">SMOTENC: interpolation</p>
+<p>Pick a fraud case, find its 5 nearest fraud neighbours, and create a new point on the line between them. Categorical columns take the neighbours’ most common value.</p>
+<p>Fast (6 seconds), but it only fills the space between existing frauds.</p>
+</div>
+<div class="card tint in" style="--i:1">
+<p class="pill red">CTGAN: generative network</p>
+<p>A generator invents rows and a discriminator tries to tell them from real ones. Both improve until the fakes pass. It learns the whole table and can be asked for fraud only.</p>
+<p>300 epochs, 13 minutes on a GPU; can create new patterns but can also get them wrong.</p>
+</div>
+</div>
+<p class="lead">Both run on the <b>training set only</b>: 2,989 real frauds + <b>15,516</b> synthetic ones, taking the ratio from 1:12.4 to <b>1:2</b>. The test set stays 100% real.</p>
+<aside>SMOTE is the classic oversampling method; the NC version handles nominal and continuous columns together. CTGAN is a conditional GAN for tables from the SDV library. We stopped at 1:2 rather than 1:1, because a balanced set would be half synthetic and the model could learn artefacts.</aside>
+</section>

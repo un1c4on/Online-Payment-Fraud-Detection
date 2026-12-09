@@ -1,0 +1,22 @@
+<section id="scope">
+<p class="eyebrow">SCOPE AND CONSTRAINTS</p>
+<h2>We kept the payments that have device data, then sampled 50,000</h2>
+<div class="row">
+<div class="col" style="width:560px">
+<div class="card tint">
+<p class="big">7.85%</p>
+<p>fraud rate when identity data exists, against 2.09% without it</p>
+</div>
+<p style="font-size:26px">These 144,233 payments carry the richest features and the most fraud. From them we drew a <b>stratified sample of 50,000</b> (fraud rate kept at 7.85%) and dropped 19 columns that were over 90% empty.</p>
+</div>
+<table style="flex:1; font-size:26px">
+<tr><th style="width:42%">Requirement</th><th style="width:30%">Minimum</th><th>Our data</th></tr>
+<tr><td>Rows</td><td>20,000</td><td><b>50,000</b>, met</td></tr>
+<tr><td>Features</td><td>20</td><td><b>64</b>, met</td></tr>
+<tr><td>Categorical share</td><td>30%</td><td><b>53%</b> (34 of 64), met</td></tr>
+<tr><td>Missing values</td><td>5%</td><td><b>16.7%</b>, natural, met</td></tr>
+<tr><td>Class imbalance</td><td>1:3</td><td><b>1:11.7</b>, met</td></tr>
+</table>
+</div>
+<aside>Why only payments with identity data: they are a quarter of all payments but have almost four times the fraud rate, and they include the device and browser columns. We excluded the 339 anonymous V columns to keep the problem explainable. Every constraint in the brief is met with margin, and the missingness is real, not injected.</aside>
+</section>

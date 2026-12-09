@@ -1,0 +1,163 @@
+/home/un1c4on/Dersler/Data/src/03_eda.py:144: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  axes[2].boxplot([log_amt[train.isFraud == 0], log_amt[train.isFraud == 1]], vert=False)
+Train: 40000 satır | 34 kategorik + 30 sayısal özellik
+
+Normal: 37011  Fraud: 2989  →  oran 1:12.4
+
+Seçili sayısal sütunların özeti:
+       TransactionAmt       C1      C13       D1      D15    id_01     id_02
+count         40000.0  40000.0  40000.0  39995.0  18109.0  40000.0   39083.0
+mean             85.8     31.0     22.2     27.2     53.2     -9.8  169841.1
+std             102.4    271.6    180.4     92.0    134.7     14.1  152358.1
+min               0.3      0.0      0.0      0.0    -83.0   -100.0      48.0
+25%              26.9      1.0      1.0      0.0      0.0    -10.0   69363.0
+50%              50.0      1.0      1.0      0.0      0.0     -5.0  123371.0
+75%             100.0      2.0      1.0      0.0      3.0     -5.0  219212.0
+max            1550.0   4684.0   2917.0    640.0    818.0      0.0  999595.0
+
+Toplam eksik oranı: %16.7
+Hiç eksiği olmayan sütun: 19 | %50'den fazla eksik: 9
+
+En çok eksik olan 12 sütun (%):
+D3       82.1
+D2       80.4
+id_18    68.7
+M4       59.8
+D4       56.8
+id_03    54.8
+id_04    54.8
+D10      54.8
+D15      54.7
+id_10    48.6
+id_09    48.6
+id_33    48.1
+
+Eksik oranı birebir aynı olan sütun grupları (birlikte eksik olma ihtimali yüksek):
+  %2.2: ['id_15', 'id_36', 'id_35', 'id_29', 'id_28', 'id_37', 'id_38', 'id_11']
+  %4.81: ['id_06', 'id_05']
+  %39.93: ['addr2', 'addr1']
+  %48.58: ['id_10', 'id_09']
+  %54.84: ['id_03', 'id_04']
+
+Genel fraud oranı: %7.47
+Eksikliğin fraud oranını en çok değiştirdiği 10 sütun:
+sutun  eksik_%  fraud_%_eksikken  fraud_%_doluyken  fark
+card2     0.56             29.73              7.35 22.38
+addr2    39.93             12.01              4.46  7.55
+addr1    39.93             12.01              4.46  7.55
+   M4    59.77              4.44             11.97 -7.53
+id_14    42.66             11.76              4.28  7.48
+id_30    44.47             11.46              4.28  7.18
+id_32    44.46             11.45              4.29  7.16
+id_34    44.40             11.41              4.33  7.08
+id_33    48.14             10.74              4.44  6.29
+   D4    56.78              4.99             10.74 -5.75
+
+IQR = 0 olan 17 sütun (Q1 = Q3 → IQR yöntemi burada anlamsız): ['C3', 'C4', 'C5', 'C6', 'C8', 'C9', 'C10', 'C11', 'C13', 'C14', 'D1', 'D10', 'id_03', 'id_04', 'id_09', 'id_10', 'id_11']
+
+IQR > 0 olan sütunlarda aykırı değer oranı (genel fraud oranı %7.47):
+         sutun       Q1       Q3       IQR  aykiri_%  uc_aykiri_%(k=3)  fraud_%_aykiri
+           D15     0.00      3.0      3.00     22.51             21.17            9.72
+         id_05     0.00      1.0      1.00     21.92             15.91           10.29
+            D4     0.00     13.0     13.00     21.68             19.98           11.10
+            D3     0.00     17.0     17.00     17.28             14.00            4.84
+         id_01   -10.00     -5.0      5.00     17.10              6.54           13.95
+            C2     1.00      2.0      1.00     15.34             10.48           25.22
+         id_06    -6.00      0.0      6.00     13.15              9.66           10.74
+            C1     1.00      2.0      1.00      8.79              5.88           44.17
+           C12     0.00      1.0      1.00      7.36              4.11           34.89
+TransactionAmt    26.95    100.0     73.05      6.66              2.22           12.04
+         id_02 69363.00 219212.0 149849.00      6.33              1.65           12.45
+            C7     0.00      1.0      1.00      4.81              2.97           44.10
+            D2     1.00    237.0    236.00      1.54              0.00            0.00
+
+TransactionAmt  ortalama=85.8  medyan=50.0  çarpıklık (skew)=4.40
+  Std yöntemi (μ±3σ): [-221.2, 392.9]  → aykırı: 795
+  IQR (k=1.5)       : [-82.6, 209.6]  → aykırı: 2666
+  log dönüşümünden sonra çarpıklık: -0.05  (0'a yakın = simetrik)
+
+=== DUPLICATE KONTROLLERİ ===
+Tekrar eden TransactionID: 0
+Özellikleri birebir aynı olan satır sayısı: 27
+Aynı özelliklere sahip ama etiketi farklı (çelişkili) grup sayısı: 0
+
+=== GEÇERLİLİK KONTROLLERİ ===
+TransactionAmt <= 0 olan işlem: 0
+Negatif değer içeren C (sayım) sütunu: []
+  D4: 1 negatif değer (min=-83), bunların fraud oranı %0.0
+  D15: 1 negatif değer (min=-83), bunların fraud oranı %0.0
+
+Tek değerli (nunique=1) sütun: ['C5', 'C9']
+En sık değeri %99'dan fazla olan (neredeyse sabit) sütunlar: {'C5': np.float64(100.0), 'C9': np.float64(100.0), 'id_04': np.float64(99.15)}
+
+Kategorik sütunlarda farklı değer sayısı:
+  Yüksek (>50)  : {'card1': 4922, 'DeviceInfo': 1149, 'id_19': 458, 'card2': 441, 'id_20': 277, 'addr1': 171, 'id_33': 145, 'id_31': 101, 'id_17': 81, 'card5': 78, 'card3': 76, 'id_30': 70, 'R_emaildomain': 60, 'P_emaildomain': 59}
+  Orta (11-50)  : {'addr2': 49, 'id_13': 39, 'id_14': 23, 'id_18': 16}
+  Düşük (<=10)  : {'ProductCD': 4, 'card4': 4, 'id_34': 4, 'id_32': 4, 'card6': 3, 'id_15': 3, 'M4': 3, 'DeviceType': 2, 'id_12': 2, 'id_29': 2, 'id_16': 2, 'id_28': 2, 'id_35': 2, 'id_36': 2, 'id_37': 2, 'id_38': 2}
+
+--- ProductCD ---
+           islem  fraud_orani
+ProductCD                    
+C          16550         12.0
+R          10838          3.5
+H          10014          4.7
+S           2598          6.0
+
+--- DeviceType ---
+            islem  fraud_orani
+DeviceType                    
+desktop     23845          6.1
+mobile      15225          9.9
+
+--- card4 ---
+                  islem  fraud_orani
+card4                               
+visa              25153          7.3
+mastercard        11729          9.0
+american express   2439          2.9
+discover            652          5.1
+
+--- card6 ---
+             islem  fraud_orani
+card6                          
+credit       21022          8.6
+debit        18952          6.2
+charge card      3          0.0
+
+--- P_emaildomain ---
+               islem  fraud_orani
+P_emaildomain                    
+gmail.com      15043         11.0
+hotmail.com     7078          7.7
+anonymous.com   5117          3.2
+yahoo.com       3438          3.9
+aol.com         1293          2.2
+comcast.net      659          1.4
+outlook.com      613         16.3
+msn.com          306          1.0
+
+--- id_31 ---
+                         islem  fraud_orani
+id_31                                      
+chrome 63.0               7572          6.7
+mobile safari 11.0        3821          5.5
+mobile safari generic     3147         10.1
+ie 11.0 for desktop       2707          2.1
+safari generic            2550          2.2
+chrome 62.0               2503          4.2
+chrome 64.0               2216          9.3
+chrome 63.0 for android   1927         10.4
+
+--- id_30 ---
+                  islem  fraud_orani
+id_30                               
+Windows 10         5894          3.2
+Windows 7          3825          3.5
+iOS 11.1.2         1291          3.3
+iOS 11.2.1         1259          5.1
+Android 7.0         924          5.4
+Mac OS X 10_12_6    782          1.7
+Mac OS X 10_11_6    670          0.9
+Windows 8.1         552          4.5
+
+Grafikler kaydedildi: reports/figures
